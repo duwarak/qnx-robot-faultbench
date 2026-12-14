@@ -1,0 +1,24 @@
+{
+  "lag_samples": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "horizon_samples": 5,
+  "ridge": 0.0001,
+  "weights": [
+    0.14592670108640818,
+    0.305277236079919,
+    0.04923786556825226,
+    0.0207542788781423
+  ],
+  "training": [
+    "left_circle_p15_t70.csv",
+    "left_squared_p15_t70.csv",
+    "left_circle_p60_t70.csv",
+    "left_squared_p60_t70.csv",
+    "left_circle_p15_t140.csv",
+    "left_squared_p15_t140.csv"
+  ]
+}
