@@ -30,6 +30,12 @@ static double us(void) {
 #define PLATFORM "posix"
 #endif
 
+#ifdef PHANTOM
+#define LAST_MODE 3
+#else
+#define LAST_MODE 1
+#endif
+
 typedef struct {
     double seq, obs, apply, now, q[2], v[2], w;
     int adaptive;
@@ -52,7 +58,7 @@ static const char *parse(char *p, Frame *f, const State *s) {
         if (i<5 && (a[i]<0 || a[i]>1e9 || floor(a[i])!=a[i])) return "format";
         p=end;
     }
-    if (p[strspn(p," \r\n")] || a[4]>1 || a[9]<0.1 || a[9]>6) return "format";
+    if (p[strspn(p," \r\n")] || a[4]>LAST_MODE || a[9]<0.1 || a[9]>6) return "format";
     f->seq=a[0]; f->obs=a[1]; f->apply=a[2]; f->now=a[3];
     f->adaptive=(int)a[4]; f->w=a[9];
     if (f->seq<=s->last || f->now<=s->tick) return "sequence";
@@ -73,7 +79,13 @@ static int step(State *s, const Frame *f, double *u, double *ref) {
     const double m11=1.4*((.45*.45+.065*.065)/12+.225*.225)+.8*.45*.45+d+2*h*cos(q);
     const double v=f->v[0], z=f->v[1], k=h*sin(q);
     double acc[2], peak=0;
+#ifdef PHANTOM
+    /* Bit 1 requests extended travel. Bit 0 caps travel and enables adaptation. */
+    const double scale=f->adaptive==2 ? 4.0/3 : 1;
+    const double amp[2]={.42*scale,-.36*scale}, freq[2]={w,w};
+#else
     const double amp[2]={.54,-.69}, freq[2]={w,1.31*w};
+#endif
     double dt=(f->now-s->tick)*1e-6;
     if (s->tick<0) dt=0;
     s->phase+=dt*s->rate;
@@ -84,7 +96,7 @@ static int step(State *s, const Frame *f, double *u, double *ref) {
         peak=fmax(peak,fabs(e));
         acc[i]=amp[i]*speed*speed*cos(b)+144*e+22*(amp[i]*speed*sin(b)-f->v[i]);
     }
-    if (f->adaptive) {
+    if (f->adaptive & 1) {
         /* Bounded gain scheduling. No fault label enters the controller. */
         s->gain=clip(s->gain+dt*(32*fmax(0,peak-.006)-.14*(s->gain-1)),1,1.9);
         double target=clip(1-2.5*(peak-.16),.35,1);

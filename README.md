@@ -1,8 +1,12 @@
 # QNX Robot Faultbench
 
+**New experiment** — [Non-clinical marker bench](phantom/README.md) · [Webots movie](phantom/results/marker-bench.mp4) · [Control diagram](phantom/architecture.svg) · [Execution receipts](phantom/receipts.md)
+
+## Original joint-space study
+
 A simulation-only two-joint arm experiment for Webots with a MuJoCo cross-check. The C controller builds for QNX SDP 8 x86-64. The included measurements and recording are from the Windows build.
 
-[Watch the 21-second Webots recording](results/webots.mp4) · [Review every case](results/README.md) · [See the evaluation plan](docs/protocol.md)
+[Watch the 21-second Webots recording](results/webots.mp4) Â· [Review every case](results/README.md) Â· [See the evaluation plan](docs/protocol.md)
 
 ![Webots held-out results](results/compare.png)
 

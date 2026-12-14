@@ -18,7 +18,7 @@ FIELDS=("seed case mode seq obs_us apply_us now_us status compute_us rtt_us sat 
         "q1 q2 v1 v2 r1 r2 g1 g2 u1 u2 plant1 plant2").split()
 
 class Webots:
-    def __init__(self):
+    def __init__(self,world="worlds/arm.wbt"):
         w=Path(os.getenv("WEBOTS_HOME",Path.home()/"Webots-Industrial-Cell/Webots"))
         os.environ["WEBOTS_HOME"]=str(w)
         os.environ["WEBOTS_CONTROLLER_URL"]="tcp://127.0.0.1:12874/faultbench"
@@ -28,7 +28,7 @@ class Webots:
         self.dll=os.add_dll_directory(str(binpath))
         from controller import Supervisor
         self.p=subprocess.Popen([binpath/"webots.exe","--batch","--mode=fast","--port=12874",
-                                 Path("worlds/arm.wbt").resolve()])
+                                 Path(world).resolve()])
         time.sleep(2)
         if self.p.poll() is not None:
             raise RuntimeError("Webots exited on launch")
