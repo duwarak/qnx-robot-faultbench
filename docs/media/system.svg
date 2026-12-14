@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1110" viewBox="0 0 1440 1110"><title>Windows marker control loop and QNX cross-build</title>
+<rect width="1440" height="1110" fill="#f3f7f8"/><g font-family="Arial">
+<text x="38" y="48" font-size="21" fill="#00746d" font-weight="700" text-anchor="start">FAULTBENCH    /    SYSTEM ARCHITECTURE</text>
+<text x="38" y="106" font-size="46" fill="#102b40" font-weight="700" text-anchor="start">One controller, two simulation engines</text>
+<path d="M969 53h70" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(1039 53) rotate(0)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<text x="1053" y="61" font-size="21" fill="#102b40" font-weight="700" text-anchor="start">Verified on Windows</text>
+<path d="M969 93h70" stroke="#7142a0" stroke-width="4" fill="none" stroke-dasharray="10 7"/>
+<path transform="translate(1039 93) rotate(0)" d="M0 0L-16 -8V8Z" fill="#7142a0"/>
+<text x="1053" y="101" font-size="21" fill="#7142a0" font-weight="700" text-anchor="start">Proposed guest execution</text>
+<rect x="28" y="143" width="1384" height="719" rx="20" stroke="#c1d3dc" stroke-width="2" fill="#e8f0f3" />
+<text x="53" y="182" font-size="22" fill="#102b40" font-weight="700" text-anchor="start">WINDOWS HOST    /    4 ms simulated step    /    One engine per trial</text>
+<path d="M1200 274V228H237V274" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(237 274) rotate(90)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<rect x="417" y="205" width="606" height="42" rx="12" stroke="#e8f0f3" stroke-width="2" fill="#e8f0f3" />
+<text x="720" y="234" font-size="21" fill="#00746d" font-weight="700" text-anchor="middle">Feedback    /    joint angles (rad) and distal link pose</text>
+<rect x="49" y="276" width="378" height="493" rx="12" stroke="#cbdbe3" stroke-width="2" fill="white" />
+<text x="68" y="314" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">01    Trial runner</text>
+<text x="68" y="344" font-size="20" fill="#476174" font-weight="400" text-anchor="start">VS Code   /   Python</text>
+<rect x="531" y="276" width="378" height="493" rx="12" stroke="#cbdbe3" stroke-width="2" fill="white" />
+<text x="550" y="314" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">02    C controller</text>
+<text x="550" y="344" font-size="20" fill="#476174" font-weight="400" text-anchor="start">MSVC   /   local process</text>
+<rect x="1013" y="276" width="378" height="493" rx="12" stroke="#cbdbe3" stroke-width="2" fill="white" />
+<text x="1032" y="314" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">03    Virtual plant</text>
+<text x="1032" y="344" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Webots   /   MuJoCo</text>
+<rect x="67" y="368" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#f3f7f8" />
+<text x="84" y="400" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Build observation</text>
+<text x="84" y="433" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Seed, mode, motion frequency</text>
+<text x="84" y="461" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Angles + velocity (rad/s)</text>
+<rect x="67" y="500" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#f3f7f8" />
+<text x="84" y="532" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Inject state delay</text>
+<text x="84" y="565" font-size="20" fill="#476174" font-weight="400" text-anchor="start">0, 8 or 16 ms observation age</text>
+<text x="84" y="593" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Sequence and times in µs</text>
+<rect x="67" y="632" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#f3f7f8" />
+<text x="84" y="664" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Check reply and apply</text>
+<text x="84" y="697" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Identity, expiry, torque bounds</text>
+<text x="84" y="725" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Reject → zero  /  weak → 50%</text>
+<rect x="549" y="368" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#e3f3f1" />
+<text x="566" y="400" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Validate FB1 frame</text>
+<text x="566" y="433" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Age ≤ 8 ms  /  late ≤ 4 ms</text>
+<text x="566" y="461" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Order, ranges, finite values</text>
+<rect x="549" y="500" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#e3f3f1" />
+<text x="566" y="532" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Compute torque</text>
+<text x="566" y="565" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Inverse dynamics + PD</text>
+<text x="566" y="593" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Bounded gain and travel cap</text>
+<rect x="549" y="632" width="342" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#e3f3f1" />
+<text x="566" y="664" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Enforce limits</text>
+<text x="566" y="697" font-size="20" fill="#476174" font-weight="400" text-anchor="start">±9 and ±3 N·m  /  4 ms budget</text>
+<text x="566" y="725" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Echo IDs, status and timing</text>
+<path d="M237 483v16" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(237 499) rotate(90)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<path d="M409 554H478V425H548" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(548 425) rotate(0)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<text x="471" y="399" font-size="19" fill="#00746d" font-weight="700" text-anchor="middle">FB1</text>
+<text x="469" y="594" font-size="18" fill="#00746d" font-weight="700" text-anchor="middle">Pipe</text>
+<path d="M720 483v16" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(720 499) rotate(90)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<path d="M720 615v16" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(720 631) rotate(90)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<path d="M549 690H410" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(410 690) rotate(180)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<text x="479" y="667" font-size="19" fill="#00746d" font-weight="700" text-anchor="middle">Reply</text>
+<text x="479" y="719" font-size="18" fill="#00746d" font-weight="700" text-anchor="middle">N·m</text>
+<rect x="1032" y="368" width="340" height="124" rx="12" stroke="#102b40" stroke-width="2" fill="#102b40" />
+<path d="M1048 390H1356" stroke="#dd7860" stroke-width="13" fill="none" />
+<path d="M1082 465L1190 415" stroke="#36c3c0" stroke-width="22" fill="none" />
+<path d="M1190 415L1322 439" stroke="#ffa85d" stroke-width="19" fill="none" />
+<circle cx="1082" cy="465" r="16" fill="#ddebf2"/>
+<circle cx="1190" cy="415" r="13" fill="#ddebf2"/>
+<circle cx="1322" cy="439" r="9" fill="#ddebf2"/>
+<circle cx="1322" cy="439" r="6" fill="#ffbf29"/>
+<rect x="1032" y="505" width="340" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#f3f7f8" />
+<text x="1049" y="537" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Webots R2027a</text>
+<text x="1049" y="570" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Primary board and recording</text>
+<text x="1049" y="598" font-size="20" fill="#476174" font-weight="400" text-anchor="start">4 ms rigid-body integration</text>
+<rect x="1032" y="632" width="340" height="115" rx="10" stroke="#cbdbe3" stroke-width="2" fill="#f3f7f8" />
+<text x="1049" y="664" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">MuJoCo 4.1.0</text>
+<text x="1049" y="697" font-size="20" fill="#476174" font-weight="400" text-anchor="start">Separate matched runs</text>
+<text x="1049" y="725" font-size="20" fill="#476174" font-weight="400" text-anchor="start">4 ms or two 2 ms substeps</text>
+<path d="M237 747V811H1202V770" stroke="#00746d" stroke-width="4" fill="none" />
+<path transform="translate(1202 770) rotate(270)" d="M0 0L-16 -8V8Z" fill="#00746d"/>
+<rect x="407" y="790" width="626" height="40" rx="12" stroke="#e8f0f3" stroke-width="2" fill="#e8f0f3" />
+<text x="720" y="818" font-size="21" fill="#00746d" font-weight="700" text-anchor="middle">Applied torque (N·m)    /    advance one simulation step</text>
+<rect x="30" y="883" width="1380" height="86" rx="12" stroke="#102b40" stroke-width="2" fill="#102b40" />
+<text x="52" y="918" font-size="20" fill="#93e6d4" font-weight="700" text-anchor="start">TRIAL LOG</text>
+<text x="52" y="949" font-size="20" fill="white" font-weight="400" text-anchor="start">90,000 ticks</text>
+<text x="252" y="918" font-size="22" fill="white" font-weight="700" text-anchor="start">Simulation clock</text>
+<text x="252" y="949" font-size="20" fill="#d5e7ea" font-weight="400" text-anchor="start">Observe, apply, now (µs)</text>
+<text x="619" y="918" font-size="22" fill="white" font-weight="700" text-anchor="start">Host wall clock</text>
+<text x="619" y="949" font-size="20" fill="#d5e7ea" font-weight="400" text-anchor="start">Compute time and pipe RTT</text>
+<text x="1025" y="918" font-size="22" fill="white" font-weight="700" text-anchor="start">Workspace scoring</text>
+<text x="1025" y="949" font-size="20" fill="#d5e7ea" font-weight="400" text-anchor="start">RMSE and marker clearance (mm)</text>
+<rect x="30" y="988" width="662" height="96" rx="12" stroke="#cbdbe3" stroke-width="2" fill="white" />
+<text x="49" y="1026" font-size="24" fill="#102b40" font-weight="700" text-anchor="start">Verified build    /    QNX SDP 8</text>
+<text x="49" y="1060" font-size="21" fill="#476174" font-weight="400" text-anchor="start">qcc   →   x86-64 ELF   /   QNX loader inspected</text>
+<path d="M695 1035H792" stroke="#7142a0" stroke-width="4" fill="none" stroke-dasharray="10 7"/>
+<path transform="translate(792 1035) rotate(0)" d="M0 0L-16 -8V8Z" fill="#7142a0"/>
+<rect x="797" y="988" width="612" height="96" rx="12" stroke="#7142a0" stroke-width="2" fill="#f3eff8" stroke-dasharray="10 7"/>
+<text x="817" y="1026" font-size="24" fill="#7142a0" font-weight="700" text-anchor="start">Proposed    /    QNX guest in QEMU</text>
+<text x="817" y="1060" font-size="21" fill="#476174" font-weight="400" text-anchor="start">Periodic release and guest timing remain untested</text>
+</g></svg>
