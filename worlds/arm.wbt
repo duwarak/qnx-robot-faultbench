@@ -1,0 +1,77 @@
+#VRML_SIM R2027a utf8
+WorldInfo {
+  basicTimeStep 4
+  randomSeed 17
+  optimalThreadCount 1
+}
+Viewpoint {
+  orientation 0 1 0 1.570796
+  position 0.36 0 2.85
+  fieldOfView 0.93
+}
+Background { skyColor [ 0.038 0.067 0.108 ] }
+DirectionalLight { direction -0.3 0.4 -1 intensity 1.7 ambientIntensity 0.65 }
+Pose {
+ translation 0.32 0 -0.06
+ children [ Shape {
+  appearance PBRAppearance { baseColor 0.10 0.18 0.25 roughness 1 metalness 0 }
+  geometry Box { size 2.4 2 0.1 }
+ } ]
+}
+DEF ARM Robot {
+ supervisor TRUE
+ controller "<extern>"
+ name "faultbench"
+ children [
+  Shape {
+   appearance DEF JOINT PBRAppearance { baseColor 0.78 0.87 0.92 roughness 0.6 metalness 0 }
+   geometry Cylinder { radius 0.085 height 0.18 }
+  }
+  HingeJoint {
+   jointParameters HingeJointParameters { axis 0 0 1 anchor 0 0 0.12 dampingConstant 0.16 minStop -2.6 maxStop 2.6 }
+   device [
+    RotationalMotor { name "m1" maxTorque 9 maxVelocity 15 }
+    PositionSensor { name "q1" }
+   ]
+   endPoint DEF A Solid {
+    translation 0 0 0.12
+    children [
+     Pose {
+      translation 0.225 0 0
+      children [ Shape {
+       appearance PBRAppearance { baseColor 0.02 0.68 0.78 roughness 0.5 metalness 0 }
+       geometry DEF BEAM1 Box { size 0.45 0.065 0.06 }
+      } ]
+     }
+     Shape { appearance USE JOINT geometry Cylinder { radius 0.05 height 0.09 } }
+     HingeJoint {
+      jointParameters HingeJointParameters { axis 0 0 1 anchor 0.45 0 0.065 dampingConstant 0.08 minStop -2.6 maxStop 2.6 }
+      device [
+       RotationalMotor { name "m2" maxTorque 3 maxVelocity 15 }
+       PositionSensor { name "q2" }
+      ]
+      endPoint DEF B Solid {
+       translation 0.45 0 0.065
+       name "forearm"
+       children [
+        Shape { appearance USE JOINT geometry Cylinder { radius 0.05 height 0.13 } }
+        Pose {
+         translation 0.175 0 0
+         children [ Shape {
+          appearance PBRAppearance { baseColor 1 0.43 0.055 roughness 0.5 metalness 0 }
+          geometry DEF BEAM2 Box { size 0.35 0.055 0.05 }
+         } ]
+        }
+        Pose { translation 0.35 0 0 children [ Shape { appearance USE JOINT geometry Cylinder { radius 0.031 height 0.08 } } ] }
+       ]
+       boundingObject Pose { translation 0.175 0 0 children [ USE BEAM2 ] }
+       physics Physics { density -1 mass 0.8 }
+      }
+     }
+    ]
+    boundingObject Pose { translation 0.225 0 0 children [ USE BEAM1 ] }
+    physics Physics { density -1 mass 1.4 }
+   }
+  }
+ ]
+}

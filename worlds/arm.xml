@@ -1,0 +1,22 @@
+<mujoco model="arm">
+  <compiler angle="radian"/>
+  <option timestep="0.004" integrator="Euler" gravity="0 0 -9.81"/>
+  <default>
+    <joint type="hinge" axis="0 0 1" range="-2.6 2.6"/>
+    <geom type="box" contype="0" conaffinity="0"/>
+  </default>
+  <worldbody>
+    <body name="A" pos="0 0 .12">
+      <joint name="q1" damping=".16"/>
+      <geom pos=".225 0 0" size=".225 .0325 .03" mass="1.4"/>
+      <body name="B" pos=".45 0 .065">
+        <joint name="q2" damping=".08"/>
+        <geom pos=".175 0 0" size=".175 .0275 .025" mass=".8"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="q1" ctrlrange="-9 9"/>
+    <motor joint="q2" ctrlrange="-3 3"/>
+  </actuator>
+</mujoco>
