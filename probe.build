@@ -1,0 +1,27 @@
+[image=0x1400000]
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -v
+    PATH=/proc/boot
+    LD_LIBRARY_PATH=/proc/boot
+    LDQNX=/proc/boot/ldqnx-64.so.2 procnto-smp-instr
+}
+[+script] startup-script = {
+    SYSNAME=nto
+    TERM=qansi
+    devc-ser8250 -b115200 3f8,4 &
+    waitfor /dev/ser1 5
+    reopen /dev/ser1
+    display_msg "FAULTBENCH GUEST"
+    /proc/boot/probe
+}
+libc.so.6
+libgcc_s.so.1
+ldqnx-64.so.2
+[type=link] /usr/lib/ldqnx-64.so.2=/proc/boot/ldqnx-64.so.2
+libm.so.3
+libz.so
+libtracelog.so.1
+on
+[type=link] waitfor=on
+devc-ser8250
+probe=build/probe.elf

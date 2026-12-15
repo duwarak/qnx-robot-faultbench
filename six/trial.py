@@ -78,8 +78,8 @@ class WB:
         time.sleep(3)
         if self.proc.poll() is not None:raise RuntimeError("Webots launch failed")
         self.r=Supervisor()
-        self.m=[self.r.getDevice(f"m{i}") for i in range(6)]
-        self.f=[self.r.getDevice(f"finger{i}") for i in range(2)]
+        self.m=[self.r.getFromDef(f"HINGE{i}") for i in range(6)]
+        self.f=[self.r.getFromDef(f"SLIDE{i}") for i in range(2)]
         self.g=self.r.getDevice("gap0")
         self.g.enable(10)
         self.end=self.r.getFromDef("L5")
@@ -92,8 +92,8 @@ class WB:
         self.token.getField("translation").setSFVec3f(list(x))
         self.token.resetPhysics()
     def step(self,q,gap):
-        for m,v in zip(self.m,q): m.setPosition(float(v))
-        for m in self.f:m.setPosition(gap)
+        for m,v in zip(self.m,q): m.setJointPosition(float(v))
+        for m in self.f:m.setJointPosition(gap)
         if self.r.step(10)<0:raise RuntimeError("Webots stopped")
         p=self.end.getPosition()
         a=self.end.getOrientation()

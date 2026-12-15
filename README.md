@@ -1,5 +1,13 @@
 # QNX Robot Faultbench
 
+**New six-axis study** · [Watch the Webots transfer](six/results/transfer.mp4) · [Physical Baxter holdout and 54 simulated trials](six/README.md) · [QNX timing probe and guest status](docs/qnx.md)
+
+[![Six-axis Webots recording with synchronized baseline and bounded controller error traces](six/results/transfer.png)](six/results/transfer.mp4)
+
+In severe synthetic stress, bounded gain reduced mean tip RMSE from **30.165 to 21.034 mm** in each simulator. Torque clipping rose from 141 to 538 axis samples. Every severe release intersected the tabletop, so final placement alone overstates success. [Scores and geometry checks](six/results/scores.md)
+
+## Two-axis marker experiment
+
 A two-joint arm follows a green target. What should it do when the motors lose half their torque, or when following the target would take the marker into the red strip?
 
 **At half torque, bounded control cut Webots tracking error from 10.031 to 2.619 mm.** In a separate test, the travel cap reduced exclusion-zone entries **from 5 to 0**. The cost of staying outside was higher tracking error, from 0.459 to 79.713 mm.
@@ -38,9 +46,9 @@ Each cell is the mean of two run-level marker errors in **millimetres**, one for
 
 On each 4 ms simulation step, the [Python runner](phantom/trial.py) sends a timestamped observation to a [C controller](src/servo.c) over a local pipe. The baseline uses inverse dynamics and PD feedback. The bounded mode adds gain adaptation, a phase governor and a travel cap. The [adapter](bench.py) rechecks the reply before applying torque. The red strip scores geometric incursions and exerts no force.
 
-**QNX status.** The same C source cross-compiled with QNX SDP 8 for x86-64. The target build uses `ClockCycles()` for computation timing. The measured runs used Windows. Guest execution in QEMU and periodic scheduling are unverified. Simulation time pauses during host I/O, so the traces cannot establish a real-time guarantee.
+**QNX status.** The same C source cross-compiled with QNX SDP 8 for x86-64. The target build uses `ClockCycles()` for computation timing. The measured runs used Windows. The separate 4 ms timing probe cross-built. VirtualBox reached image loading without producing guest measurements. QEMU remains unverified. Simulation time pauses during host I/O, so the traces cannot establish a real-time guarantee.
 
-[Editable system diagram](docs/media/system.svg) · [Diagram source](docs/system.py) · [QNX build and proposed guest procedure](docs/qnx.md)
+[Editable system diagram](docs/media/system.svg) · [Diagram source](docs/system.py) · [QNX scheduling, freshness checks and boot evidence](docs/qnx.md)
 
 ## Run from VS Code
 

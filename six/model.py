@@ -21,9 +21,9 @@ def joint(i):
     if i==6:
         parts=cyl("0 0 -.045",.022,.09,WHITE)+cyl("0 0 -.091",.021,.02,TEAL)+box("0 0 -.118",".043 .091 .036",NAVY)
         for k,s in enumerate((-1,1)):
-            parts+=f'''SliderJoint {{
+            parts+=f'''DEF SLIDE{k} SliderJoint {{
  jointParameters JointParameters {{ axis 0 {s} 0 }}
- device [ LinearMotor {{ name "finger{k}" maxVelocity 1 maxForce 10 }} PositionSensor {{ name "gap{k}" }} ]
+ device [ PositionSensor {{ name "gap{k}" }} ]
  endPoint Solid {{ name "pad{k}" translation 0 {s*.022} -.158
  children [ {box("0 0 0",".016 .009 .065",WHITE)} {box(f"0 {-s*.005} -.02",".016 .002 .022",GOLD)} ] }}
 }}\n'''
@@ -38,9 +38,9 @@ def joint(i):
         parts+=cyl("0 0 0",.017,.092,TEAL,"1 0 0 1.570796")
     if i==4:
         parts+=cyl("0 0 0",.035,.074,NAVY,"1 0 0 1.570796")+cyl("0 0 0",.018,.077,TEAL,"1 0 0 1.570796")
-    return f'''HingeJoint {{
+    return f'''DEF HINGE{i} HingeJoint {{
  jointParameters HingeJointParameters {{ axis {AXES[i]} anchor {OFF[i]} }}
- device [ RotationalMotor {{ name "m{i}" maxVelocity 1000 maxTorque 50 }} PositionSensor {{ name "q{i}" }} ]
+ device [ PositionSensor {{ name "q{i}" }} ]
  endPoint DEF L{i} Solid {{ name "axis{i}" translation {OFF[i]}
  children [ {parts} {joint(i+1)} ] }}
 }}\n'''
